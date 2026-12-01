@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arah Pasar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
 <style>
 /* Tata letak: daftar instrumen di kiri, satu keputusan besar (arah + sinyal) di atas grafik, alasan dan berita di bawah. */
 :root {
   /* Terang (bawaan): latar abu kebiruan lembut, kartu putih, aksen biru cerah */
-  --bg: #f3f6fb; --panel: #ffffff; --panel-2: #eaf0f8; --line: #dbe3ee;
-  --fg: #132035; --muted: #5b6b82; --accent: #2563eb; --on-accent: #ffffff;
-  --up: #0c9a6a; --down: #dc2f4b; --wait: #b9740a;
-  --up-bg: rgba(12,154,106,.11); --down-bg: rgba(220,47,75,.10); --wait-bg: rgba(233,160,30,.16);
-  --grid: rgba(120,140,170,.18); --ema200: #8b5cf6; --shadow: 0 1px 2px rgba(20,40,80,.06), 0 4px 14px rgba(20,40,80,.05);
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-  --radius: 14px;
+  --bg: #f6f8fb; --panel: #ffffff; --panel-2: #eef3f9; --line: #e4eaf2;
+  --fg: #0f1b2d; --muted: #5d6d83; --accent: #2f6bff; --on-accent: #ffffff;
+  --up: #0a9b68; --down: #e5484d; --wait: #c27803;
+  --up-bg: rgba(10,155,104,.10); --down-bg: rgba(229,72,77,.09); --wait-bg: rgba(240,168,40,.15);
+  --grid: rgba(120,140,170,.16); --ema200: #8b5cf6; --shadow: 0 1px 2px rgba(16,32,64,.04), 0 8px 24px rgba(16,32,64,.06);
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: var(--sans);   /* angka memakai huruf yang sama, dengan lebar angka seragam */
+  --radius: 16px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -31,7 +31,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans); }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, .bias, .action, .todo-h, .big { letter-spacing: -.015em; }
+.num { font-variant-numeric: tabular-nums; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -39,7 +41,7 @@ button { cursor: pointer; }
 .muted { color: var(--muted); }
 [hidden] { display: none !important; }
 
-header.top { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--panel); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--line); }
 .brand { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin-right: auto; }
 .brand span { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
 .seg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
@@ -114,7 +116,7 @@ main { padding: 20px; display: flex; flex-direction: column; gap: 16px; min-widt
 .sig.down { border-color: var(--down); background: linear-gradient(180deg, var(--down-bg), var(--panel) 70%); }
 .sig-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .action { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-.lv { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.lv { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin-top: 14px; }
 .lv div { background: var(--bg); border-radius: 8px; padding: 8px 10px; min-width: 0; }
 .lv b { display: block; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .lv small { display: block; font-size: 11px; color: var(--muted); }
@@ -174,7 +176,9 @@ dialog a { color: var(--accent); }
 /* Navigasi dan tampilan Ringkasan / Berita */
 .card, .ov, .next-ev, .mtf button, .angle { border-radius: var(--radius); }
 .card, .ov, .next-ev { box-shadow: var(--shadow); }
-.btn { border-radius: 10px; }
+.btn { border-radius: 12px; font-weight: 600; }
+.pill { font-family: var(--sans); }
+.card { border-color: var(--line); }
 .theme-btn { display: inline-flex; align-items: center; gap: 6px; }
 .theme-btn svg { width: 16px; height: 16px; }
 .day-h { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 14px 0 4px; }
@@ -395,8 +399,8 @@ a.btn { color: inherit; text-decoration: none; display: inline-block; }
   <button data-view="berita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="1.5"/></svg><span>Berita &amp; reaksi</span></button>
   <button data-view="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Peta makro</span></button>
   <div class="side-h">Data &amp; posisi</div>
-  <button data-view="cot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Posisi COT</span></button>
-  <button data-view="korelasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 16l8-8M8.5 18h7"/></svg><span>Korelasi</span></button>
+  <button data-view="cot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Posisi dana besar</span></button>
+  <button data-view="korelasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 16l8-8M8.5 18h7"/></svg><span>Aset yang searah</span></button>
   <div class="side-h">Aksi</div>
   <button data-view="ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Ringkasan</span></button>
   <button data-view="analisa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Analisa &amp; sinyal</span></button>
@@ -404,7 +408,7 @@ a.btn { color: inherit; text-decoration: none; display: inline-block; }
 </nav>
 <div class="layout" id="layout">
   <aside>
-    <div class="wl-head"><span>Instrumen</span><span id="wl-status"></span></div>
+    <div class="wl-head"><span>Daftar aset</span><span id="wl-status"></span></div>
     <ul class="wl" id="wl"></ul>
     <form class="add" id="add-form">
       <input id="add-symbol" placeholder="Cari kode, mis. BBCA" aria-label="Simbol" list="idx-list" autocomplete="off" required>
@@ -557,19 +561,19 @@ function renderDetail(a) {
   const signal = p ? `
       <div class="sig-head"><div class="action ${t}-t">${a.action}</div><div class="muted">keyakinan <b class="num">${a.confidence}%</b></div></div>
       <div class="lv num">
-        <div><small>Entry</small><b>${fmt(p.entry, d)}</b></div>
-        <div><small>Stop loss</small><b class="down-t">${fmt(p.sl, d)}</b></div>
-        <div><small>TP 1 (1:1)</small><b class="up-t">${fmt(p.tp1, d)}</b></div>
-        <div><small>TP 2 (1:2)</small><b class="up-t">${fmt(p.tp2, d)}</b></div>
-        <div><small>TP 3 (1:3)</small><b class="up-t">${fmt(p.tp3, d)}</b></div>
+        <div><small>Harga masuk</small><b>${fmt(p.entry, d)}</b></div>
+        <div><small>Batas rugi (stop loss)</small><b class="down-t">${fmt(p.sl, d)}</b></div>
+        <div><small>Target 1</small><b class="up-t">${fmt(p.tp1, d)}</b></div>
+        <div><small>Target 2</small><b class="up-t">${fmt(p.tp2, d)}</b></div>
+        <div><small>Target 3</small><b class="up-t">${fmt(p.tp3, d)}</b></div>
       </div>
       <div class="livepl num" id="livepl"></div>
-      <p class="note" style="margin:10px 0 0">Stop loss ${esc(p.slBasis)}, jarak ${fmt(p.risk, d)}. Setelah TP 1 kena, geser stop loss ke harga entry.</p>
+      <p class="note" style="margin:10px 0 0">Batas rugi berjarak ${fmt(p.risk, d)} dari harga masuk. Setelah target 1 tercapai, geser batas rugi ke harga masuk supaya posisi tidak bisa rugi lagi.</p>
       <div class="tools">
-        <label>Risiko per posisi (USD)<input id="calc-risk" type="number" min="0" step="1" value="${esc(store.get('risk', '10'))}"></label>
-        <label>Ukuran kontrak 1 lot<input id="calc-contract" type="number" min="0" step="any" value="${esc(store.get('contract-' + a.type, a.type === 'metal' ? '100' : a.type === 'forex' ? '100000' : '1'))}"></label>
+        <label>Siap rugi maksimal (USD)<input id="calc-risk" type="number" min="0" step="1" value="${esc(store.get('risk', '10'))}"></label>
+        <label>Isi 1 lot (lihat di broker)<input id="calc-contract" type="number" min="0" step="any" value="${esc(store.get('contract-' + a.type, a.type === 'metal' ? '100' : a.type === 'forex' ? '100000' : '1'))}"></label>
         <output id="calc-out"></output>
-        <button class="btn" id="copy-levels" type="button">Salin level</button>
+        <button class="btn" id="copy-levels" type="button">Salin angka</button>
       </div>` : `
       <div class="sig-head"><div class="action wait-t">TUNGGU</div></div>
       <p style="margin:8px 0 0">${esc(a.whyWait)}</p>
@@ -591,20 +595,20 @@ function renderDetail(a) {
       <span class="num ${a.change24h >= 0 ? 'up-t' : 'down-t'}">${a.change24h >= 0 ? '+' : ''}${a.change24h.toFixed(2)}% (${a.changeHours} jam)</span>
       <span class="live" id="live">${a.stream ? 'MENYAMBUNG' : 'TERTUNDA'}</span>
     </div>
-    <div class="note" style="margin:2px 0 14px">Sumber harga: ${esc(a.source)}${a.proxy ? ` — memakai ${esc(a.proxy)}. Isi API key di Pengaturan untuk harga XAU/USD asli.` : ''} · analisa diperbarui ${new Date(a.updated).toLocaleTimeString('id-ID')}</div>
+    <div class="note" style="margin:2px 0 14px">Harga dari ${esc(a.source)}${a.proxy ? '. Emas memakai PAXG, token yang harganya mengikuti emas dunia' : ''} · dihitung ulang ${new Date(a.updated).toLocaleTimeString('id-ID')}</div>
     <div class="mtf" id="mtf"></div>
     <div class="agree" id="agree"></div>
 
     <div class="verdict">
       <div class="card">
-        <div class="label">Arah pasar</div>
+        <div class="label">Arah harga</div>
         <div class="bias ${bt}-t">${esc(BIAS_ID[a.bias] || a.bias)}</div>
         <p style="margin:0 0 12px">${esc(plainSummary(a))}</p>
         <div class="gauge"><i style="left:${(a.score + 100) / 2}%"></i></div>
-        <div class="gauge-l"><span>Bearish</span><span class="num">skor ${a.score > 0 ? '+' : ''}${a.score}</span><span>Bullish</span></div>
+        <div class="gauge-l"><span>Turun</span><span></span><span>Naik</span></div>
       </div>
       <div class="card sig ${p ? t : ''}">
-        <div class="label">Saran posisi</div>
+        <div class="label">Saran untuk Anda</div>
         ${signal}
         ${cautions.length ? `<ul class="cautions">${cautions.join('')}</ul>` : ''}
         <div id="todo-detail"></div>
@@ -612,25 +616,25 @@ function renderDetail(a) {
     </div>
 
     <div class="card" style="margin-top:16px">
-      <div class="label" style="margin-bottom:10px">Empat sudut analisa</div>
+      <div class="label" style="margin-bottom:10px">Dilihat dari empat sisi</div>
       <div class="angles" id="angles"></div>
       <div class="keyrisk" id="keyrisk"></div>
     </div>
 
     <div class="card chart-card" style="margin-top:16px">
-      <div class="legend"><span><i style="background:var(--accent)"></i>EMA 20</span><span><i style="background:var(--wait)"></i>EMA 50</span><span><i style="background:var(--ema200)"></i>EMA 200</span><span>Garis putus-putus: entry, stop loss, target</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Rata-rata pendek</span><span><i style="background:var(--wait)"></i>Rata-rata menengah</span><span><i style="background:var(--ema200)"></i>Rata-rata panjang</span><span>Garis putus-putus: harga masuk, batas rugi, target</span></div>
       <div id="chart"></div>
     </div>
 
     <div class="two" style="margin-top:16px">
       <div class="card">
-        <h2>Kenapa ${esc(a.bias.toLowerCase())}?</h2>
+        <h2>Kenapa ${esc((BIAS_ID[a.bias] || a.bias).toLowerCase())}?</h2>
         ${factors}
         <div class="stats num">
-          <div><small>RSI 14</small><b>${fmt(I.rsi, 0)}</b></div>
-          <div><small>ADX 14</small><b>${fmt(I.adx, 0)}</b></div>
-          <div><small>Support</small><b>${fmt(a.support, d)}</b></div>
-          <div><small>Resistance</small><b>${fmt(a.resistance, d)}</b></div>
+          <div><small>Pembeli vs penjual</small><b>${I.rsi >= 70 ? 'Terlalu tinggi' : I.rsi <= 30 ? 'Terlalu rendah' : I.rsi > 55 ? 'Pembeli unggul' : I.rsi < 45 ? 'Penjual unggul' : 'Seimbang'}</b></div>
+          <div><small>Kekuatan arah</small><b>${I.adx == null ? '–' : I.adx >= 25 ? 'Kuat' : I.adx >= 20 ? 'Sedang' : 'Lemah'}</b></div>
+          <div><small>Batas bawah</small><b>${fmt(a.support, d)}</b></div>
+          <div><small>Batas atas</small><b>${fmt(a.resistance, d)}</b></div>
         </div>
         ${recordHtml(a)}
       </div>
@@ -687,11 +691,11 @@ function drawChart(a, keepEl) {
   cRefs.lines = [];
   const line = (price, title, color, style = 2) => { if (price != null) cRefs.lines.push(cs.createPriceLine({ price, title, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true })); };
   if (a.plan) {
-    line(a.plan.entry, 'Entry', css('--fg'));
-    line(a.plan.sl, 'SL', css('--down'));
-    line(a.plan.tp1, 'TP1', css('--up')); line(a.plan.tp2, 'TP2', css('--up')); line(a.plan.tp3, 'TP3', css('--up'));
+    line(a.plan.entry, 'Masuk', css('--fg'));
+    line(a.plan.sl, 'Batas rugi', css('--down'));
+    line(a.plan.tp1, 'Target 1', css('--up')); line(a.plan.tp2, 'Target 2', css('--up')); line(a.plan.tp3, 'Target 3', css('--up'));
   } else {
-    line(a.resistance, 'Resistance', css('--muted'), 1); line(a.support, 'Support', css('--muted'), 1);
+    line(a.resistance, 'Batas atas', css('--muted'), 1); line(a.support, 'Batas bawah', css('--muted'), 1);
   }
 }
 
@@ -722,18 +726,18 @@ function renderNews() {
 
 // ---------- Rekam jejak, multi-timeframe, kalkulator ----------
 const TF_NOTE = {
-  '1m': 'Timeframe 1 menit belum diuji jangka panjang. Di 15 menit, sinyal ini setara lempar koin.',
-  '15m': 'Uji 125 hari pada 6 instrumen: setara lempar koin, rugi setelah biaya.',
-  '1h': 'Uji 416 hari pada 6 instrumen: kira-kira impas setelah biaya.',
-  '4h': 'Uji 1.000 hari pada 6 instrumen: sedikit unggul, sekitar 54–57% menyentuh TP 1 lebih dulu.',
-  '1d': 'Timeframe harian belum diuji jangka panjang.',
+  '1m': 'Grafik 1 menit belum diuji jangka panjang. Di grafik 15 menit saja, sinyal ini setara lempar koin.',
+  '15m': 'Uji 125 hari pada 6 aset: setara lempar koin, rugi setelah biaya.',
+  '1h': 'Uji 416 hari pada 6 aset: kira-kira impas setelah biaya.',
+  '4h': 'Uji 1.000 hari pada 6 aset: sedikit unggul, sekitar 54–57% mencapai target 1 lebih dulu.',
+  '1d': 'Grafik harian belum diuji jangka panjang.',
 };
 function recordHtml(a) {
   const r = a.record;
   let body = 'Belum cukup data untuk menghitung rekam jejak.';
   if (r && r.n >= 5) {
     const p1 = Math.round(100 * r.tp1 / r.n), p2 = Math.round(100 * r.tp2 / r.n);
-    body = `<b class="big num ${p1 >= 55 ? 'up-t' : p1 < 50 ? 'down-t' : 'wait-t'}">${p1}%</b> dari ${r.n} sinyal terakhir (${r.days >= 2 ? Math.round(r.days) + ' hari' : Math.round(r.days * 24) + ' jam'}) menyentuh TP 1 sebelum stop loss; ${p2}% sampai TP 2. Impasnya 50% dan 33%, belum termasuk biaya. ${r.n < 30 ? 'Jumlah sinyalnya sedikit, jadi angka ini mudah berubah.' : ''}`;
+    body = `<b class="big num ${p1 >= 55 ? 'up-t' : p1 < 50 ? 'down-t' : 'wait-t'}">${p1}%</b> dari ${r.n} sinyal terakhir (${r.days >= 2 ? Math.round(r.days) + ' hari' : Math.round(r.days * 24) + ' jam'}) mencapai target 1 sebelum kena batas rugi; ${p2}% sampai target 2. Supaya tidak rugi, angka ini perlu di atas 50% (target 1) atau 33% (target 2), belum termasuk biaya. ${r.n < 30 ? 'Jumlah sinyalnya sedikit, jadi angka ini mudah berubah.' : ''}`;
   }
   return `<div class="rec"><div class="label" style="margin-bottom:4px">Rekam jejak sinyal di ${esc(a.name)}</div>${body}<div class="note" style="margin-top:6px">${TF_NOTE[a.tf]}</div></div>`;
 }
@@ -753,9 +757,9 @@ function renderMtf() {
   renderAngles();
   const done = Object.values(mtf.rows).filter((r) => !r.error);
   const up = done.filter((r) => r.score >= 20).length, down = done.filter((r) => r.score <= -20).length;
-  $('#agree').innerHTML = done.length < 3 ? '' : up >= 4 ? `<span class="up-t">${up} dari ${done.length} timeframe searah naik.</span> Semua timeframe kompak; ini gambaran arah, bukan jaminan hasil.`
-    : down >= 4 ? `<span class="down-t">${down} dari ${done.length} timeframe searah turun.</span> Semua timeframe kompak; ini gambaran arah, bukan jaminan hasil.`
-    : `<span class="wait-t">Timeframe tidak searah</span> (${up} naik, ${down} turun). Hati-hati, arah belum kompak.`;
+  $('#agree').innerHTML = done.length < 3 ? '' : up >= 4 ? `<span class="up-t">${up} dari ${done.length} grafik (1 menit sampai harian) sama-sama naik.</span> Arahnya kompak, tapi tetap bukan jaminan.`
+    : down >= 4 ? `<span class="down-t">${down} dari ${done.length} grafik (1 menit sampai harian) sama-sama turun.</span> Arahnya kompak, tapi tetap bukan jaminan.`
+    : `<span class="wait-t">Grafik-grafiknya tidak sepakat</span> (${up} naik, ${down} turun). Hati-hati, arahnya belum jelas.`;
   // Sumber gratis (Binance) dimuat otomatis; sumber berkuota hanya saat diminta.
   if (a.stream && !mtf.loading) loadMtf();
 }
@@ -776,7 +780,7 @@ function updateCalc() {
   const risk = parseFloat($('#calc-risk').value), contract = parseFloat($('#calc-contract').value);
   if (!(risk > 0) || !(contract > 0)) { out.textContent = 'Isi risiko dan ukuran kontrak.'; return; }
   const units = risk / a.plan.risk, lots = units / contract;
-  out.innerHTML = `Ukuran posisi: <b class="num">${lots >= 0.01 ? lots.toFixed(2) : lots.toPrecision(2)} lot</b> <span class="muted">(${units < 1 ? units.toPrecision(3) : fmt(units, 2)} unit). Berlaku untuk simbol berharga USD; cek ukuran kontrak di broker Anda.</span>`;
+  out.innerHTML = `Lot yang pas: <b class="num">${lots >= 0.01 ? lots.toFixed(2) : lots.toPrecision(2)} lot</b> <span class="muted">(${units < 1 ? units.toPrecision(3) : fmt(units, 2)} unit). Berlaku untuk simbol berharga USD; cek ukuran kontrak di broker Anda.</span>`;
 }
 
 // ---------- Harga langsung (Binance) ----------
@@ -787,7 +791,7 @@ function updateLive(price) {
   const p = a.plan, dir = a.action === 'BUY' ? 1 : -1, d = a.dec;
   const pnl = (price - p.entry) * dir, r = pnl / p.risk;
   const st = (price - p.sl) * dir <= 0 ? '<b class="down-t">Stop loss sudah tersentuh sejak analisa terakhir.</b>' : (price - p.tp1) * dir >= 0 ? '<b class="up-t">TP 1 sudah tersentuh sejak analisa terakhir.</b>' : '';
-  box.innerHTML = `<span>Dari entry: <b class="${pnl >= 0 ? 'up-t' : 'down-t'}">${pnl >= 0 ? '+' : ''}${fmt(pnl, d)} (${r >= 0 ? '+' : ''}${r.toFixed(2)}R)</b></span><span>Ke TP 1: ${fmt(Math.abs(p.tp1 - price), d)}</span><span>Ke SL: ${fmt(Math.abs(price - p.sl), d)}</span>${st}`;
+  box.innerHTML = `<span>Sejak harga masuk: <b class="${pnl >= 0 ? 'up-t' : 'down-t'}">${pnl >= 0 ? '+' : ''}${fmt(pnl, d)}</b></span><span>Ke target 1: ${fmt(Math.abs(p.tp1 - price), d)}</span><span>Ke batas rugi: ${fmt(Math.abs(price - p.sl), d)}</span>${st}`;
 }
 function setLive(on) { const el = $('#live'); if (!el) return; const a = state.detail; el.classList.toggle('on', !!(on && a && a.stream)); el.textContent = a && a.stream ? (on ? 'LIVE' : 'MENYAMBUNG') : 'TERTUNDA'; }
 function onStream(msg) {
@@ -838,7 +842,7 @@ async function loadEvents(force) {
 }
 const fmtNum = (v) => Math.abs(v) >= 1e3 ? Math.round(v).toLocaleString('id-ID') : String(v);
 const arrow = (d) => d > 0 ? '↑' : d < 0 ? '↓' : '→';
-const word = (d) => d > 0 ? 'Bullish' : d < 0 ? 'Bearish' : 'Netral';
+const word = (d) => d > 0 ? 'Naik' : d < 0 ? 'Turun' : 'Belum jelas';
 const toneOf = (d) => d > 0 ? 'up' : d < 0 ? 'down' : 'wait';
 const NAME = (id) => (state.items.find((i) => i.id === id) || { name: id.toUpperCase() }).name;
 
@@ -945,10 +949,10 @@ function untilText(t) {
 }
 function keyRisk(a, cotInfo, ev) {
   if (ev.next && ev.next.impact === 'High' && ev.next.t - Date.now() < 24 * 3600e3) return `Berita besar: ${evName(ev.next)}, ${untilText(ev.next.t)}. Harga bisa melonjak atau anjlok tiba-tiba.`;
-  if (a.indicators.rsi >= 70) return 'RSI sudah jenuh beli; kenaikan rawan koreksi.';
-  if (a.indicators.rsi <= 30) return 'RSI sudah jenuh jual; penurunan rawan memantul.';
+  if (a.indicators.rsi >= 70) return 'Harga sudah naik terlalu jauh; rawan turun sebentar.';
+  if (a.indicators.rsi <= 30) return 'Harga sudah turun terlalu jauh; rawan memantul naik sebentar.';
   if (cotInfo && cotInfo.crowded) return 'Posisi spekulan besar sudah sangat ramai di satu sisi; arah bisa berbalik bila mereka keluar.';
-  if (a.sideways) return 'Tren lemah (ADX rendah); sinyal di pasar menyamping lebih sering gagal.';
+  if (a.sideways) return 'Arahnya lemah: harga bolak-balik di tempat, jadi sinyal lebih sering gagal.';
   return 'Tidak ada risiko khusus yang terdeteksi selain risiko pasar biasa.';
 }
 function renderAngles() {
@@ -967,11 +971,11 @@ function renderAngles() {
   const tDir = a.score >= 20 ? 1 : a.score <= -20 ? -1 : 0;
   const cell = (label, dir, head, text, extra = '') => `<div class="angle"><div class="label">${label}</div><b class="${toneOf(dir)}-t">${arrow(dir)} ${esc(head)}</b><p>${esc(text)}</p>${extra}</div>`;
   box.innerHTML =
-    cell('Teknikal', tDir, `${word(tDir)} (skor ${a.score > 0 ? '+' : ''}${a.score})`, a.factors.slice().sort((x, y) => Math.abs(y.weight * y.value) - Math.abs(x.weight * x.value))[0].text) +
-    cell('Multi-timeframe', mDir, done.length < 3 ? 'Memuat…' : `${up} naik, ${dn} turun`, done.length < 3 ? 'Menghitung arah di lima timeframe.' : mDir ? `Minimal 4 timeframe searah ${mDir > 0 ? 'naik' : 'turun'}.` : 'Timeframe belum kompak; sisanya menyamping atau berlawanan.') +
+    cell('Grafik', tDir, word(tDir), a.factors.slice().sort((x, y) => Math.abs(y.weight * y.value) - Math.abs(x.weight * x.value))[0].text) +
+    cell('Grafik lain', mDir, done.length < 3 ? 'Memuat…' : `${up} naik, ${dn} turun`, done.length < 3 ? 'Menghitung arah di grafik 1 menit sampai harian.' : mDir ? `Minimal 4 dari 5 grafik sama-sama ${mDir > 0 ? 'naik' : 'turun'}.` : 'Grafik-grafiknya belum sepakat; sebagian naik, sebagian turun.') +
     cell('Posisi pelaku besar', ci.dir, ci.head, ci.text, c && c.history ? sparkSvg(c.history.map((v) => v * (c.invert ? -1 : 1)), ci.dir >= 0 ? 'var(--up)' : 'var(--down)') : '') +
     cell('Berita', nDir, nHead, nText);
-  $('#keyrisk').innerHTML = `<span class="wait-t"><b>Risiko utama:</b></span> ${esc(keyRisk(a, ci, ev))} <span class="muted">Data COT ditampilkan sebagai konteks; uji saya pada emas menunjukkan COT tidak menambah ketepatan sinyal.</span>`;
+  $('#keyrisk').innerHTML = `<span class="wait-t"><b>Risiko utama:</b></span> ${esc(keyRisk(a, ci, ev))} <span class="muted">Posisi dana besar hanya sebagai gambaran; dalam uji, data ini tidak membuat sinyal lebih tepat.</span>`;
 }
 
 // ---------- Tampilan Ringkasan ----------
@@ -1096,7 +1100,7 @@ async function renderCotPage() {
   box.innerHTML = `<div class="view-head"><h1>Posisi pelaku besar (COT)</h1><span class="muted">sumber: CFTC, laporan mingguan</span></div>
     <div class="explain">
       <div><b>Apa ini?</b>Setiap minggu regulator AS mempublikasikan posisi dana besar di bursa berjangka: berapa kontrak yang mereka pegang untuk naik (long) dan turun (short).</div>
-      <div><b>Cara membaca</b>Net long besar artinya dana besar sedang bertaruh harga naik. Yang lebih penting adalah perubahannya: bertambah atau berkurang dalam beberapa minggu.</div>
+      <div><b>Cara membaca</b>Kalau dana besar lebih banyak memegang posisi naik, artinya mereka sedang bertaruh harga naik. Yang lebih penting adalah perubahannya: bertambah atau berkurang dalam beberapa minggu.</div>
       <div><b>Batasannya</b>Data diambil hari Selasa dan terbit Jumat, jadi selalu terlambat beberapa hari. Dalam uji pada emas, COT tidak membuat sinyal lebih tepat. Pakai sebagai konteks.</div>
     </div>
     <div class="card"><div class="scroll-x" id="cot-table"><div class="state"><b>Memuat data COT…</b></div></div></div>
@@ -1111,7 +1115,7 @@ async function renderCotPage() {
       <td>${c.net >= 0 ? 'bertaruh naik' : 'bertaruh turun'} ${fmtNum(Math.abs(c.net))}</td><td>${c.pctOI.toFixed(1)}%</td><td>${sg(c.chg1w)}</td><td>${sg(c.chg4w)}</td>
       <td><div class="gauge-sm" title="${c.index} dari 100"><i style="left:${c.index}%"></i></div><span class="muted">${c.index}/100${c.index >= 90 ? ' · sangat ramai' : c.index <= 10 ? ' · sangat sepi' : ''}</span></td>
       <td>${sparkSvg(c.history, c.net >= 0 ? 'var(--up)' : 'var(--down)')}</td></tr>`;
-  }).join('')}</tbody></table><p class="note">Laporan per ${rows.find((c) => c && c.date) ? new Date(rows.find((c) => c && c.date).date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '–'}. Untuk yen, net long yen berarti arah turun untuk USD/JPY.</p>`;
+  }).join('')}</tbody></table><p class="note">Laporan per ${rows.find((c) => c && c.date) ? new Date(rows.find((c) => c && c.date).date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '–'}. Untuk yen kebalikannya: kalau dana besar bertaruh yen naik, artinya USD/JPY cenderung turun.</p>`;
 }
 
 // ---------- Halaman Korelasi ----------
@@ -1525,7 +1529,7 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'copy-levels' && state.detail && state.detail.plan) {
     const a = state.detail, p = a.plan, d = a.dec;
     const text = `${a.name} ${a.action} | Entry ${fmt(p.entry, d)} | SL ${fmt(p.sl, d)} | TP1 ${fmt(p.tp1, d)} | TP2 ${fmt(p.tp2, d)} | TP3 ${fmt(p.tp3, d)}`;
-    const done = (ok) => { e.target.textContent = ok ? 'Tersalin' : 'Gagal menyalin'; setTimeout(() => { e.target.textContent = 'Salin level'; }, 1500); };
+    const done = (ok) => { e.target.textContent = ok ? 'Tersalin' : 'Gagal menyalin'; setTimeout(() => { e.target.textContent = 'Salin angka'; }, 1500); };
     try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch { done(false); }
     return;
   }
