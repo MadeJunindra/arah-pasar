@@ -245,24 +245,6 @@ a.btn { color: inherit; text-decoration: none; display: inline-block; }
 .pf-legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
 .warn-box { background: var(--wait-bg); border: 1px solid var(--wait); border-radius: var(--radius); padding: 12px 16px; font-size: 13px; }
 .warn-box ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-/* Asisten AI */
-.chat-wrap { display: flex; flex-direction: column; gap: 12px; max-width: 860px; width: 100%; }
-.chat-log { display: flex; flex-direction: column; gap: 12px; min-height: 200px; }
-.msg { max-width: 88%; padding: 12px 14px; border-radius: 14px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-.msg.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; white-space: pre-wrap; }
-.msg.ai { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 4px; box-shadow: var(--shadow); }
-.msg.ai p { margin: 0 0 8px; } .msg.ai p:last-child { margin: 0; }
-.msg.ai ul, .msg.ai ol { margin: 0 0 8px; padding-left: 20px; }
-.msg.ai h4 { margin: 10px 0 4px; font-size: 14px; }
-.msg .time { display: block; font-size: 11px; opacity: .7; margin-top: 4px; }
-.thinking { color: var(--muted); font-style: italic; }
-.thinking::after { content: "…"; animation: pulse 1.2s infinite; }
-.suggest { display: flex; gap: 8px; flex-wrap: wrap; }
-.suggest button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
-.suggest button:hover { border-color: var(--accent); }
-.composer { display: flex; gap: 8px; align-items: flex-end; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: var(--shadow); position: sticky; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
-.composer textarea { flex: 1; min-width: 0; resize: none; border: 0; background: transparent; font: inherit; color: var(--fg); padding: 8px; max-height: 160px; outline: none; }
-.composer button { flex: none; }
 /* Kotak tindakan */
 .todo { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
 .todo.up { border-color: var(--up); background: linear-gradient(180deg, var(--up-bg), var(--panel) 70%); }
@@ -374,7 +356,6 @@ a.btn { color: inherit; text-decoration: none; display: inline-block; }
   .map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-grid { grid-template-columns: minmax(0, 1fr); }
   .react span { white-space: normal; }
-  .msg { max-width: 96%; }
   .drawer-panel { padding-left: 16px; }
   .map .tile { grid-column: auto !important; grid-row: auto !important; }
   .mv { grid-template-columns: 70px minmax(0, 1fr) 64px; }
@@ -420,7 +401,6 @@ a.btn { color: inherit; text-decoration: none; display: inline-block; }
   <button data-view="ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Ringkasan</span></button>
   <button data-view="analisa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Analisa &amp; sinyal</span></button>
   <button data-view="strategi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/></svg><span>Strategi portofolio</span></button>
-  <button data-view="asisten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><span>Asisten AI</span></button>
 </nav>
 <div class="layout" id="layout">
   <aside>
@@ -444,7 +424,6 @@ a.btn { color: inherit; text-decoration: none; display: inline-block; }
     <section id="view-rekap" class="view" hidden></section>
     <section id="view-peta" class="view" hidden></section>
     <section id="view-strategi" class="view" hidden></section>
-    <section id="view-asisten" class="view" hidden></section>
     <section id="view-korelasi" hidden></section>
     <div id="detail"><div class="state"><b>Memuat data pasar…</b></div></div>
     <footer>Aplikasi ini alat bantu analisa, bukan nasihat keuangan. Sinyal dihitung dari indikator teknikal dan bisa salah. Selalu pakai stop loss dan atur ukuran posisi sesuai risiko yang sanggup Anda tanggung.</footer>
@@ -543,7 +522,7 @@ function renderWatchlist() {
       tags = `<span class="pill ${biasTone(r.score)}">${esc(BIAS_ID[r.bias] || r.bias)}</span><span class="pill ${tone(r)}">${esc(r.action)}</span>${r.news.danger ? '<span title="Berita berdampak tinggi sebentar lagi">⚠ berita</span>' : ''}`;
     }
     return `<li class="${r && r.error ? 'dim' : ''}"><button data-id="${esc(it.id)}" aria-current="${it.id === state.id}">
-      <span class="nm">${esc(it.name)}</span><span class="px num" data-px="${esc(r && r.stream || '')}" data-dec="${r && r.dec != null ? r.dec : 2}">${px}</span>
+      <span class="nm">${esc(it.name)}</span><span class="px num" data-px="${esc(r && r.stream || '')}" data-mul="${r && r.mul || 1}" data-dec="${r && r.dec != null ? r.dec : 2}">${px}</span>
       <span class="ds">${esc(it.desc)}</span>${ch || '<span></span>'}
       <span class="tags">${tags}${it.custom ? `<span class="x" data-del="${esc(it.id)}" title="Hapus dari daftar" role="button">✕</span>` : ''}</span>
     </button></li>`;
@@ -815,11 +794,11 @@ function onStream(msg) {
   const d = msg.data, a = state.detail; if (!d) return;
   if (d.e === '24hrMiniTicker') {
     const price = +d.c, chg = (price - +d.o) / +d.o * 100, up = price >= (lastPx[d.s] || price); const moved = price !== lastPx[d.s]; lastPx[d.s] = price;
-    document.querySelectorAll(`[data-px="${d.s}"]`).forEach((el) => { el.textContent = fmt(price, +el.dataset.dec); if (moved) flash(el, up); });
+    document.querySelectorAll(`[data-px="${d.s}"]`).forEach((el) => { el.textContent = fmt(price * (+el.dataset.mul || 1), +el.dataset.dec); if (moved) flash(el, up); });
     document.querySelectorAll(`[data-ch="${d.s}"]`).forEach((el) => { el.textContent = `${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`; el.className = `ch num ${chg >= 0 ? 'up' : 'down'}`; });
   } else if (d.e === 'kline' && a && a.stream === d.s && d.k.i === a.tf && liveSeries) {
-    const k = d.k, t = k.t / 1000, price = +k.c;
-    if (t >= liveLastT) { try { liveSeries.update({ time: t + liveOff, open: +k.o, high: +k.h, low: +k.l, close: price }); } catch {} liveLastT = t; }
+    const k = d.k, t = k.t / 1000, mul = a.mul || 1, price = +k.c * mul;
+    if (t >= liveLastT) { try { liveSeries.update({ time: t + liveOff, open: +k.o * mul, high: +k.h * mul, low: +k.l * mul, close: price }); } catch {} liveLastT = t; }
     const el = $('#px'); if (el) { const prev = parseFloat(el.dataset.v || a.price); el.textContent = fmt(price, a.dec); if (price !== prev) flash(el, price > prev); el.dataset.v = price; }
     updateLive(price); setLive(true);
     if (k.x) setTimeout(() => loadDetail(true), 800);   // candle selesai: hitung ulang analisa
@@ -1050,7 +1029,7 @@ function renderOverview() {
     const top = r.factors.slice().sort((x, y) => Math.abs(y.weight * y.value) - Math.abs(x.weight * x.value))[0];
     const evs = eventsFor(it.id);
     return `<button class="ov ${toneOf(dir)}" data-open="${esc(it.id)}">
-      <div class="ov-top"><b>${esc(it.name)}</b><span class="num" data-px="${esc(r.stream || '')}" data-dec="${r.dec}">${fmt(r.price, r.dec)}</span></div>
+      <div class="ov-top"><b>${esc(it.name)}</b><span class="num" data-px="${esc(r.stream || '')}" data-mul="${r.mul || 1}" data-dec="${r.dec}">${fmt(r.price, r.dec)}</span></div>
       <div class="ov-verdict"><span class="big ${toneOf(dir)}-t">${arrow(dir)} ${esc(BIAS_ID[r.bias] || r.bias)}</span><span class="pill ${tone(r)}">${esc(r.action)}</span><span class="muted num">${r.confidence}%</span></div>
       <div class="conv" title="Keyakinan ${r.confidence}%"><i style="width:${r.confidence}%;background:var(--${toneOf(dir) === 'wait' ? 'wait' : toneOf(dir)})"></i></div>
       <p>${esc(plainSummary(r))}</p>
@@ -1449,81 +1428,8 @@ async function renderStrategi() {
     <div class="pf-grid">${cards}</div>`;
 }
 
-// ---------- Asisten AI ----------
-let chat = (() => { try { const v = JSON.parse(localStorage.getItem('chat') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } })();
-let aiStatus = null, aiBusy = false;
-const saveChat = () => { try { localStorage.setItem('chat', JSON.stringify(chat.slice(-30))); } catch {} };
-function mdLite(t) {
-  const out = []; let list = null;
-  const inline = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
-  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
-  for (const raw of String(t).split('\n')) {
-    const line = raw.trimEnd();
-    let m;
-    if ((m = /^\s*[-*•]\s+(.*)/.exec(line))) { if (list !== 'ul') { close(); out.push('<ul>'); list = 'ul'; } out.push(`<li>${inline(m[1])}</li>`); }
-    else if ((m = /^\s*\d+[.)]\s+(.*)/.exec(line))) { if (list !== 'ol') { close(); out.push('<ol>'); list = 'ol'; } out.push(`<li>${inline(m[1])}</li>`); }
-    else if ((m = /^#{1,4}\s+(.*)/.exec(line))) { close(); out.push(`<h4>${inline(m[1])}</h4>`); }
-    else if (!line.trim()) { close(); }
-    else { close(); out.push(`<p>${inline(line)}</p>`); }
-  }
-  close(); return out.join('');
-}
-function renderChatLog() {
-  const log = $('#chat-log'); if (!log) return;
-  log.innerHTML = chat.length ? chat.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : 'ai'}">${m.role === 'user' ? esc(m.content) : (m.content ? mdLite(m.content) : '<span class="thinking">Sedang menganalisa pasar</span>')}<span class="time">${new Date(m.at || Date.now()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('')
-    : '<div class="state" style="padding:30px 10px"><b>Tanya apa saja soal pasar</b>Asisten membaca data aplikasi saat ini: sinyal, berita besar, suasana pasar, dan posisi dana besar.</div>';
-  const last = log.lastElementChild; if (last && chat.length) last.scrollIntoView({ block: 'end', behavior: 'smooth' });
-}
-async function renderAsisten() {
-  const box = $('#view-asisten'); if (box.hidden) return;
-  if (!aiStatus) { try { aiStatus = await api('/api/ai-status'); } catch (e) { aiStatus = { enabled: false, error: e.message }; } }
-  if (box.hidden) return;
-  const suggestions = ['Buatkan setup untuk emas hari ini', 'Bitcoin sebaiknya BUY atau SELL sekarang?', 'Berita apa yang harus saya waspadai minggu ini?', 'Saldo saya $100, berapa lot yang aman untuk emas?'];
-  box.innerHTML = `<div class="view-head"><h1>Asisten AI</h1><span class="muted">${aiStatus.enabled ? `memakai Claude · ${aiStatus.limit} pertanyaan per hari` : ''}</span></div>
-    ${aiStatus.enabled ? '' : `<div class="warn-box"><b>Asisten AI belum aktif.</b> Pemilik aplikasi perlu menambahkan variabel <code>ANTHROPIC_API_KEY</code> di pengaturan Vercel lalu Redeploy. API key dibuat di console.anthropic.com dan biayanya dibayar per pertanyaan.</div>`}
-    <div class="chat-wrap">
-      <div class="chat-log" id="chat-log"></div>
-      <div class="suggest" id="suggest">${suggestions.map((q) => `<button type="button" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <form class="composer" id="chat-form">
-        <textarea id="chat-input" rows="1" placeholder="Ketik pertanyaan di sini…" aria-label="Pertanyaan" ${aiStatus.enabled ? '' : 'disabled'}></textarea>
-        <button class="btn primary" type="submit" id="chat-send" ${aiStatus.enabled ? '' : 'disabled'}>Kirim</button>
-      </form>
-      <div class="view-head"><p class="note" style="margin:0">Jawaban AI bisa salah dan bukan nasihat keuangan. Keputusan dan risikonya tetap di tangan Anda.</p>${chat.length ? '<button class="link-btn" type="button" id="chat-clear">Mulai obrolan baru</button>' : ''}</div>
-    </div>`;
-  renderChatLog();
-}
-async function askAi(text) {
-  if (aiBusy || !text.trim() || !(aiStatus && aiStatus.enabled)) return;
-  aiBusy = true; $('#chat-send').disabled = true;
-  chat.push({ role: 'user', content: text.trim(), at: Date.now() });
-  const reply = { role: 'assistant', content: '', at: Date.now() }; chat.push(reply);
-  renderChatLog();
-  try {
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: chat.slice(0, -1).filter((m) => m.content).slice(-12).map((m) => ({ role: m.role, content: m.content })) }) });
-    if (!res.ok) { const b = await res.json().catch(() => ({})); if (res.status === 401 && b.code) showLogin(b.error); throw new Error(b.error || 'Asisten AI tidak menjawab.'); }
-    const reader = res.body.getReader(), dec = new TextDecoder();
-    let last = 0;
-    for (;;) {
-      const { done, value } = await reader.read(); if (done) break;
-      reply.content += dec.decode(value, { stream: true });
-      if (Date.now() - last > 120) { last = Date.now(); renderChatLog(); }
-    }
-    if (!reply.content.trim()) reply.content = 'Maaf, tidak ada jawaban. Coba lagi.';
-  } catch (e) { reply.content = `[${e.message}]`; }
-  aiBusy = false; saveChat(); renderChatLog();
-  const s = $('#chat-send'); if (s) s.disabled = false;
-  const c = $('#chat-clear'); if (!c) renderAsisten();
-}
-document.addEventListener('submit', (e) => { if (e.target.id !== 'chat-form') return; e.preventDefault(); const i = $('#chat-input'); const t = i.value; i.value = ''; i.style.height = ''; askAi(t); });
-document.addEventListener('keydown', (e) => { if (e.target.id === 'chat-input' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#chat-form').requestSubmit(); } });
-document.addEventListener('input', (e) => { if (e.target.id === 'chat-input') { e.target.style.height = 'auto'; e.target.style.height = Math.min(160, e.target.scrollHeight) + 'px'; } });
-document.addEventListener('click', (e) => {
-  const q = e.target.closest('[data-ask]'); if (q) askAi(q.dataset.ask);
-  if (e.target.id === 'chat-clear') { chat = []; saveChat(); renderAsisten(); }
-});
-
 // ---------- Navigasi antar halaman ----------
-const VIEWS = ['ringkasan', 'analisa', 'berita', 'cot', 'korelasi', 'penggerak', 'regime', 'rekap', 'peta', 'strategi', 'asisten'];
+const VIEWS = ['ringkasan', 'analisa', 'berita', 'cot', 'korelasi', 'penggerak', 'regime', 'rekap', 'peta', 'strategi'];
 function currentView() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'ringkasan'; }
 function showView() {
   const v = currentView();
@@ -1534,7 +1440,7 @@ function showView() {
   $('#view-berita').hidden = v !== 'berita';
   $('#view-cot').hidden = v !== 'cot';
   $('#view-korelasi').hidden = v !== 'korelasi';
-  ['penggerak', 'regime', 'rekap', 'peta', 'strategi', 'asisten'].forEach((x) => { $('#view-' + x).hidden = v !== x; });
+  ['penggerak', 'regime', 'rekap', 'peta', 'strategi'].forEach((x) => { $('#view-' + x).hidden = v !== x; });
   $('#detail').hidden = v !== 'analisa';
   if (v === 'ringkasan') { renderOverview(); if (!ov.at || Date.now() - ov.at > 5 * 60e3) loadOverview(); }
   if (v === 'berita') renderBerita();
@@ -1545,7 +1451,6 @@ function showView() {
   if (v === 'rekap') renderRekap();
   if (v === 'peta') renderPeta();
   if (v === 'strategi') renderStrategi();
-  if (v === 'asisten') renderAsisten();
   window.scrollTo(0, 0);
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-view]'); if (b) location.hash = b.dataset.view; });
